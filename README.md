@@ -7,6 +7,7 @@ Receipt photo → OCR (RapidOCR) → local LLM (Llama 3.2 3B) → validated JSON
 ```json
 {
   "items": [{"name": "EGG TART", "price": 13000}],
+  "currency": "IDR",
   "total": 13000
 }
 ```
@@ -15,17 +16,17 @@ See [docs/spec.md](docs/spec.md) for scope and success criteria.
 
 ## Results
 
-Measured on 75 CORD validation receipts that were not used while tuning.
+Measured once on the 100 CORD test receipts, after all tuning was finished.
 
-| Measure | Result |
-|---|---|
-| Correct total | 68 of 73 (93%) |
-| Item prices found | 141 of 171 (82%) |
-| Item prices wrong or extra | 40 of 181 returned |
-| Receipts that failed with an error | 3 of 75 |
+| Measure | Test (final) | Validation |
+|---|---|---|
+| Correct total | 83 of 95 (87%) | 68 of 73 (93%) |
+| Item prices found | 182 of 246 (74%) | 141 of 171 (82%) |
+| Item prices wrong or extra | 36 of 218 returned | 40 of 181 returned |
+| Receipts that failed with an error | 2 of 100 | 3 of 75 |
 
-The other 25 validation receipts were used for tuning. The CORD test split has
-not been used yet.
+Validation numbers use the 75 receipts that were not used for tuning. Receipts
+without a labelled total are left out of the total score.
 
 **Known limits:** Indonesian rupiah receipts only, item quantities are not
 returned, and item names have not been scored.
