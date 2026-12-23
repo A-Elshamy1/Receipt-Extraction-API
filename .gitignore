@@ -1,0 +1,16 @@
+# Secrets and local settings
+.env
+
+# Python
+.venv/
+__pycache__/
+*.egg-info/
+dist/
+.coverage
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# Datasets and private receipts never go to GitHub
+data/*
+!data/README.md
