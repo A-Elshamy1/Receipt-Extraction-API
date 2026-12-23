@@ -22,6 +22,7 @@ def test_returns_items_and_total(monkeypatch: pytest.MonkeyPatch) -> None:
     assert response.status_code == 200
     assert response.json() == {
         "items": [{"name": "EGG TART", "price": 13_000}],
+        "currency": "IDR",
         "total": 13_000,
     }
 

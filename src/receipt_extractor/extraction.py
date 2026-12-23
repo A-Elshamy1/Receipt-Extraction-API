@@ -57,6 +57,7 @@ class Item(BaseModel):
 
 class Receipt(BaseModel):
     items: list[Item]
+    currency: str = "IDR"
     total: int
 
 
