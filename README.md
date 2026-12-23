@@ -43,9 +43,20 @@ uv run uvicorn receipt_extractor.main:app --reload
 
 Open http://localhost:8000/docs, choose `POST /receipts/extract`, and upload a photo.
 
+### Web page
+
+Keep the API running, then in a second terminal:
+
+```shell
+uv run --group ui streamlit run ui/app.py
+```
+
+The page only calls the API. It is a demo, not part of the service.
+
 ## Check it
 
 ```shell
+uv sync --all-groups
 uv run ruff check .
 uv run ruff format --check .
 uv run mypy

@@ -36,7 +36,7 @@ select = ["E", "F", "I", "B", "UP", "S"]
 
 [tool.mypy]
 strict = true
-files = ["src", "tests"]
+files = ["src", "tests", "ui"]
 plugins = ["pydantic.mypy"]
 
 [tool.pytest.ini_options]
@@ -47,8 +47,11 @@ addopts = "--cov=receipt_extractor --cov-report=term-missing"
 dev = [
     "mypy>=2.5.0",
     "pre-commit>=4.7.0",
-    "pyarrow>=27.0.0",
+    "pyarrow>=26,<27",
     "pytest>=9.2.0",
     "pytest-cov>=7.1.0",
     "ruff>=0.17.8",
+]
+ui = [
+    "streamlit>=1.69",
 ]

@@ -1,0 +1,6 @@
+[browser]
+gatherUsageStats = false
+
+[server]
+maxUploadSize = 10 # MB, the same limit as the API
+showEmailPrompt = false
