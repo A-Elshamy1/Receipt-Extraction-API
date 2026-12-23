@@ -2,6 +2,10 @@
 
 Turns a photo of a receipt into validated JSON.
 
+![The demo page showing a receipt photo beside its extracted items and total](docs/images/demo.png)
+
+*Receipt photo from [CORD](https://github.com/clovaai/cord), CC BY 4.0.*
+
 Receipt photo → OCR (RapidOCR) → local LLM (Llama 3.2 3B) → validated JSON
 
 ```json
@@ -30,6 +34,34 @@ without a labelled total are left out of the total score.
 
 **Known limits:** Indonesian rupiah receipts only, item quantities are not
 returned, and item names have not been scored.
+
+## What improved accuracy
+
+Each change was measured on the same 25 validation receipts before the next one.
+
+| Change | Correct totals |
+|---|---|
+| Llama 3.2 1B | 14 of 25 |
+| Llama 3.2 3B | 18 of 25 |
+| + Keep rows separate on tilted photos | 19 of 25 |
+| + Clearer instructions and one worked example | 23 of 25 |
+
+A larger model was only part of the gain. Cleaner input and clearer instructions
+added as much again.
+
+## Where it still fails
+
+12 of the 95 test totals were wrong or rejected:
+
+- **6 started in OCR.** For example, `281,435` was read as `2835`.
+- **6 came after OCR.** The right number was in the text, but the LLM returned
+  something else.
+
+Pydantic checks that a value has the right type, not that it is true, so a wrong
+but valid number can still get through.
+
+**Next steps:** try image preprocessing such as contrast adjustment, check that
+the returned total appears in the OCR text, and improve item prices.
 
 ## Run it
 
